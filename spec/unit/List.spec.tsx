@@ -4,6 +4,7 @@ import { List } from "src/components/List";
 it("отображение списка задач", () => {
   const onDelete = jest.fn();
   const onToggle = jest.fn();
+  const onFilter = jest.fn();
 
   const items: Task[] = [
     {
@@ -24,18 +25,14 @@ it("отображение списка задач", () => {
   ];
 
   const { rerender, asFragment } = render(
-    <List items={items} onDelete={onDelete} onToggle={onToggle} />
+    <List items={items} onDelete={onDelete} onToggle={onToggle} onFilter={onFilter}/>
   );
   const firstRender = asFragment();
   
   items.pop();
 
-  rerender(<List items={items} onDelete={onDelete} onToggle={onToggle} />);
+  rerender(<List items={items} onDelete={onDelete} onToggle={onToggle} onFilter={onFilter}/>);
   const secondRender = asFragment();
 
   expect(firstRender).toMatchDiffSnapshot(secondRender);
-});
-
-it("Список содержит не больше 10 невыполненных задач", () => {
-
 });
